@@ -1,0 +1,50 @@
+# Private review data — never commit to this public repository
+private-data/
+**/private-data/
+raw/
+**/raw/
+exports/
+**/exports/
+imports/
+**/imports/
+historic-*-raw.*
+*-raw.json
+*-raw.csv
+*Form_Responses*
+*.private.*
+private.*
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-config-*.php
+*.local.php
+*.local.json
+config.local.*
+credentials*
+*secret*
+*.pem
+*.key
+
+# WordPress and build artefacts
+*.zip
+*.tar
+*.tar.gz
+dist/
+build/
+vendor/
+node_modules/
+uploads/
+cache/
+*.log
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
