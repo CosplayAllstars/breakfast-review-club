@@ -1,0 +1,1378 @@
+{
+  "description": "Synthetic Breakfast Review Club scoring fixtures. Invented edge cases only; no historic or named-venue data. See tests/README.md for how to run them.",
+  "method": "Method v2 defaults (BRC_Scoring::default_config): headline Breakfast 60 / Service 20 / Venue Comfort 10 / Value 10, access 0 points and not an input, drink 10% of a food review, Full English coverage 10%, capped issue penalties, unknown excluded and re-normalised.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "id": "SYN01-avocado-not-available",
+      "purpose": "Unavailable avocado is a dated fact: no dish score, no penalty, no food headline",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "avocado_toast",
+        "dish": {
+          "availability": "not_available"
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": null,
+        "breakfast": null,
+        "headline": null,
+        "verdict": null,
+        "penalties": {
+          "food": 0,
+          "service": 0
+        },
+        "warnings": [
+          "dish_not_available"
+        ]
+      }
+    },
+    {
+      "id": "SYN02-drink-only",
+      "purpose": "Drink-only gets drink/service/comfort/value but no breakfast or headline",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "drink_only",
+        "dish_type": "",
+        "drink": {
+          "ordered": true,
+          "quality": 10,
+          "presentation": 8
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "drink": 9.5,
+        "dish": null,
+        "breakfast": null,
+        "headline": null,
+        "verdict": null,
+        "service": 8,
+        "comfort": 8,
+        "value": 8,
+        "warnings": []
+      }
+    },
+    {
+      "id": "SYN03-no-drink",
+      "purpose": "No drink ordered re-normalises the dish to the whole breakfast score",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8,
+          "cooking": 8,
+          "portion_presentation": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 8,
+        "drink": null,
+        "breakfast": 8,
+        "headline": 8,
+        "verdict": "A local gem",
+        "warnings": []
+      }
+    },
+    {
+      "id": "SYN04-missing-components",
+      "purpose": "4 of 7 components served at 10, 3 not offered, toast and table 10: quality 10, coverage 4/7*10",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "full_english",
+        "dish": {
+          "components": {
+            "sausage": {
+              "state": "served",
+              "score": 10
+            },
+            "bacon": {
+              "state": "served",
+              "score": 10
+            },
+            "eggs": {
+              "state": "served",
+              "score": 10
+            },
+            "beans": {
+              "state": "served",
+              "score": 10
+            },
+            "mushroom": {
+              "state": "not_offered",
+              "score": null
+            },
+            "tomato": {
+              "state": "not_offered",
+              "score": null
+            },
+            "hash_brown": {
+              "state": "not_offered",
+              "score": null
+            }
+          },
+          "toast_table": {
+            "toast": 10,
+            "butter": 10,
+            "condiments": {
+              "salt": "yes",
+              "pepper": "yes",
+              "ketchup": "yes",
+              "brown_sauce": "yes",
+              "sugar": "yes",
+              "hot_sauce": "yes",
+              "vinegar": "yes"
+            }
+          }
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 10,
+          "attitude": 10,
+          "speed": {
+            "seated": 10,
+            "order_taken": 10,
+            "food_arrived": 10,
+            "bill_settled": 10
+          },
+          "menu": {
+            "ordering_process": 10,
+            "clarity": 10,
+            "visibility": 10,
+            "condition": 10,
+            "flexibility": 10
+          }
+        },
+        "comfort": {
+          "atmosphere": 10,
+          "noise_raw": null,
+          "first_impression": 10,
+          "disruption_free": 10,
+          "table_basics": 10
+        },
+        "value": {
+          "dish": 10,
+          "overall": 10
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 9.571428571428571,
+        "dish_completeness": 1.0,
+        "breakfast": 9.571428571428571
+      }
+    },
+    {
+      "id": "SYN05-declined-component",
+      "purpose": "Declined item excluded from quality and the coverage denominator (4/6)",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "full_english",
+        "dish": {
+          "components": {
+            "sausage": {
+              "state": "served",
+              "score": 10
+            },
+            "bacon": {
+              "state": "served",
+              "score": 10
+            },
+            "eggs": {
+              "state": "served",
+              "score": 10
+            },
+            "beans": {
+              "state": "served",
+              "score": 10
+            },
+            "mushroom": {
+              "state": "not_offered",
+              "score": null
+            },
+            "tomato": {
+              "state": "not_offered",
+              "score": null
+            },
+            "hash_brown": {
+              "state": "declined",
+              "score": null
+            }
+          },
+          "toast_table": {
+            "toast": 10,
+            "butter": 10,
+            "condiments": {
+              "salt": "yes",
+              "pepper": "yes",
+              "ketchup": "yes",
+              "brown_sauce": "yes",
+              "sugar": "yes",
+              "hot_sauce": "yes",
+              "vinegar": "yes"
+            }
+          }
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 10,
+          "attitude": 10,
+          "speed": {
+            "seated": 10,
+            "order_taken": 10,
+            "food_arrived": 10,
+            "bill_settled": 10
+          },
+          "menu": {
+            "ordering_process": 10,
+            "clarity": 10,
+            "visibility": 10,
+            "condition": 10,
+            "flexibility": 10
+          }
+        },
+        "comfort": {
+          "atmosphere": 10,
+          "noise_raw": null,
+          "first_impression": 10,
+          "disruption_free": 10,
+          "table_basics": 10
+        },
+        "value": {
+          "dish": 10,
+          "overall": 10
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 9.666666666666666,
+        "dish_completeness": 1.0
+      }
+    },
+    {
+      "id": "SYN06-unknown-swapped-sold-out",
+      "purpose": "Swapped counts covered and scored, sold out/not offered in coverage denominator only, unknown and declined excluded from both, toast 0 is a real score, unknown condiments excluded within their group",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "full_english",
+        "dish": {
+          "components": {
+            "sausage": {
+              "state": "served",
+              "score": 10
+            },
+            "bacon": {
+              "state": "served",
+              "score": 10
+            },
+            "eggs": {
+              "state": "swapped",
+              "score": 8
+            },
+            "beans": {
+              "state": "sold_out",
+              "score": null
+            },
+            "mushroom": {
+              "state": "unknown",
+              "score": null
+            },
+            "tomato": {
+              "state": "declined",
+              "score": null
+            },
+            "hash_brown": {
+              "state": "not_offered",
+              "score": null
+            }
+          },
+          "toast_table": {
+            "toast": 0,
+            "butter": 10,
+            "condiments": {
+              "salt": "yes",
+              "pepper": "yes",
+              "ketchup": "no",
+              "brown_sauce": "unknown",
+              "sugar": "yes",
+              "hot_sauce": "no",
+              "vinegar": "unknown"
+            }
+          }
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 8.157499999999999,
+        "dish_completeness": 0.7842142857142858
+      }
+    },
+    {
+      "id": "SYN07-avocado-missing-toast",
+      "purpose": "Unknown avocado toast excluded and the template re-normalised; completeness 80%",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "avocado_toast",
+        "dish": {
+          "availability": "ordered",
+          "avocado": 8,
+          "egg": 9,
+          "toast": null,
+          "assembly": 9,
+          "portion": 10
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 8.75,
+        "dish_completeness": 0.8,
+        "headline": 8.45
+      }
+    },
+    {
+      "id": "SYN08-capped-penalties",
+      "purpose": "All historic food/service codes: raw 3.00/2.75 capped at 2.50/2.00, serious flagged",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 5,
+          "ingredients": 5,
+          "cooking": 5,
+          "portion_presentation": 5
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 7,
+          "attitude": 7,
+          "speed": {
+            "seated": 7,
+            "order_taken": 7,
+            "food_arrived": 7,
+            "bill_settled": 7
+          },
+          "menu": {
+            "ordering_process": 7,
+            "clarity": 7,
+            "visibility": 7,
+            "condition": 7,
+            "flexibility": 7
+          }
+        },
+        "comfort": {
+          "atmosphere": 5,
+          "noise_raw": null,
+          "first_impression": 5,
+          "disruption_free": 5,
+          "table_basics": 5
+        },
+        "value": {
+          "dish": 5,
+          "overall": 5
+        },
+        "issues": {
+          "food": [
+            "FO",
+            "OF",
+            "UC",
+            "OC",
+            "QI",
+            "PF"
+          ],
+          "service": [
+            "ARG",
+            "RU",
+            "GOS",
+            "NA",
+            "NR"
+          ]
+        }
+      },
+      "expected": {
+        "breakfast": 2.5,
+        "service": 5,
+        "headline": 3.5,
+        "penalties": {
+          "food": 2.5,
+          "service": 2.0
+        },
+        "serious": true,
+        "verdict": "Not recommended on this visit"
+      }
+    },
+    {
+      "id": "SYN09-score-floor",
+      "purpose": "Penalties floor at 0; missing service/comfort/value re-normalise with warnings",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 1,
+          "ingredients": 1,
+          "cooking": 1,
+          "portion_presentation": 1
+        },
+        "drink": {
+          "ordered": false
+        },
+        "issues": {
+          "food": [
+            "FO",
+            "OF"
+          ],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 1,
+        "breakfast": 0,
+        "headline": 0,
+        "penalties": {
+          "food": 2.0,
+          "service": 0
+        },
+        "serious": true,
+        "warnings": [
+          "service_missing",
+          "comfort_missing",
+          "value_missing"
+        ]
+      }
+    },
+    {
+      "id": "SYN10-insufficient-dish",
+      "purpose": "Dish below the 50% template minimum scores but gets no headline",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "portion_presentation": 10
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 10,
+        "dish_completeness": 0.15,
+        "breakfast": 10,
+        "headline": null,
+        "warnings": [
+          "dish_below_minimum_weight"
+        ]
+      }
+    },
+    {
+      "id": "SYN11-custom-minimum",
+      "purpose": "minimum_dish_weight_percent in the input overrides the default 50",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        },
+        "minimum_dish_weight_percent": 70
+      },
+      "expected": {
+        "dish": 8,
+        "dish_completeness": 0.65,
+        "headline": null,
+        "warnings": [
+          "dish_below_minimum_weight"
+        ]
+      }
+    },
+    {
+      "id": "SYN12-service-missing",
+      "purpose": "Missing service re-normalises the headline and warns, rather than scoring zero",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8,
+          "cooking": 8,
+          "portion_presentation": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "headline": 8,
+        "service": null,
+        "warnings": [
+          "service_missing"
+        ]
+      }
+    },
+    {
+      "id": "SYN13-noise-conversion",
+      "purpose": "Raw noise 2 converts to 7.5 for comfort only",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8,
+          "cooking": 8,
+          "portion_presentation": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "noise_raw": 2
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "comfort": 7.5,
+        "headline": 7.95
+      }
+    },
+    {
+      "id": "SYN14-duplicate-unknown-codes",
+      "purpose": "Duplicate issue codes count once; unknown codes ignored with a warning",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8,
+          "cooking": 8,
+          "portion_presentation": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [
+            "UC",
+            "UC",
+            "ZZZ"
+          ],
+          "service": []
+        }
+      },
+      "expected": {
+        "breakfast": 7.75,
+        "headline": 7.85,
+        "penalties": {
+          "food": 0.25,
+          "service": 0
+        },
+        "serious": false,
+        "warnings": [
+          "unknown_issue_code:ZZZ"
+        ]
+      }
+    },
+    {
+      "id": "SYN15-serious-service-code",
+      "purpose": "Access or assistance refused is serious and uses the arguing/rude rate within the cap",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8,
+          "cooking": 8,
+          "portion_presentation": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": [
+            "REF"
+          ]
+        }
+      },
+      "expected": {
+        "service": 7.25,
+        "penalties": {
+          "food": 0,
+          "service": 0.75
+        },
+        "serious": true
+      }
+    },
+    {
+      "id": "SYN16-access-zero-points",
+      "purpose": "The calculator has no access input at all: step-free unknown, no or yes all produce this identical input and headline; access lives in dated facts and filters",
+      "call": "calculate_person",
+      "input": {
+        "review_type": "food",
+        "dish_type": "other",
+        "dish": {
+          "overall_quality": 8,
+          "ingredients": 8,
+          "cooking": 8,
+          "portion_presentation": 8
+        },
+        "drink": {
+          "ordered": false
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dish": 8,
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "headline": 8,
+        "breakfast": 8
+      }
+    },
+    {
+      "id": "SYN17-legacy-no-avocado",
+      "purpose": "Legacy joint visit, avocado not available: Full English alone at 90% plus shared drink 10%, counted once",
+      "call": "calculate_legacy",
+      "input": {
+        "dishes": [
+          {
+            "dish_type": "full_english",
+            "dish": {
+              "components": {
+                "sausage": {
+                  "state": "served",
+                  "score": 8
+                },
+                "bacon": {
+                  "state": "served",
+                  "score": 8
+                },
+                "eggs": {
+                  "state": "served",
+                  "score": 8
+                },
+                "beans": {
+                  "state": "served",
+                  "score": 8
+                },
+                "mushroom": {
+                  "state": "served",
+                  "score": 8
+                },
+                "tomato": {
+                  "state": "served",
+                  "score": 8
+                },
+                "hash_brown": {
+                  "state": "served",
+                  "score": 8
+                }
+              },
+              "toast_table": {
+                "toast": 8,
+                "butter": 8,
+                "condiments": {
+                  "salt": "unknown",
+                  "pepper": "unknown",
+                  "ketchup": "unknown",
+                  "brown_sauce": "unknown",
+                  "sugar": "unknown",
+                  "hot_sauce": "unknown",
+                  "vinegar": "unknown"
+                }
+              }
+            }
+          },
+          {
+            "dish_type": "avocado_toast",
+            "dish": {
+              "availability": "not_available"
+            }
+          }
+        ],
+        "drink": {
+          "ordered": true,
+          "quality": 9,
+          "presentation": 9
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dishes": [
+            8
+          ],
+          "overall": 8
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 8.2,
+        "dishes": [
+          {
+            "dish_type": "full_english",
+            "score": 8.2,
+            "completeness": 0.9475
+          },
+          {
+            "dish_type": "avocado_toast",
+            "score": null,
+            "completeness": 0.0
+          }
+        ],
+        "drink": 9,
+        "breakfast": 8.28,
+        "headline": 8.168,
+        "dish_completeness": 0.9475
+      }
+    },
+    {
+      "id": "SYN18-legacy-mean-dishes",
+      "purpose": "Legacy breakfast is the mean of available dishes at 90% plus drink; value is mean dish values 70% plus overall 30%",
+      "call": "calculate_legacy",
+      "input": {
+        "dishes": [
+          {
+            "dish_type": "full_english",
+            "dish": {
+              "components": {
+                "sausage": {
+                  "state": "served",
+                  "score": 8
+                },
+                "bacon": {
+                  "state": "served",
+                  "score": 8
+                },
+                "eggs": {
+                  "state": "served",
+                  "score": 8
+                },
+                "beans": {
+                  "state": "served",
+                  "score": 8
+                },
+                "mushroom": {
+                  "state": "served",
+                  "score": 8
+                },
+                "tomato": {
+                  "state": "served",
+                  "score": 8
+                },
+                "hash_brown": {
+                  "state": "served",
+                  "score": 8
+                }
+              },
+              "toast_table": {
+                "toast": 8,
+                "butter": 8,
+                "condiments": {
+                  "salt": "unknown",
+                  "pepper": "unknown",
+                  "ketchup": "unknown",
+                  "brown_sauce": "unknown",
+                  "sugar": "unknown",
+                  "hot_sauce": "unknown",
+                  "vinegar": "unknown"
+                }
+              }
+            }
+          },
+          {
+            "dish_type": "avocado_toast",
+            "dish": {
+              "availability": "ordered",
+              "avocado": 6,
+              "egg": 6,
+              "toast": 6,
+              "assembly": 6,
+              "portion": 6
+            }
+          }
+        ],
+        "drink": {
+          "ordered": true,
+          "quality": 10,
+          "presentation": 10
+        },
+        "service": {
+          "helpfulness": 8,
+          "attitude": 8,
+          "speed": {
+            "seated": 8,
+            "order_taken": 8,
+            "food_arrived": 8,
+            "bill_settled": 8
+          },
+          "menu": {
+            "ordering_process": 8,
+            "clarity": 8,
+            "visibility": 8,
+            "condition": 8,
+            "flexibility": 8
+          }
+        },
+        "comfort": {
+          "atmosphere": 8,
+          "noise_raw": null,
+          "first_impression": 8,
+          "disruption_free": 8,
+          "table_basics": 8
+        },
+        "value": {
+          "dishes": [
+            8,
+            6
+          ],
+          "overall": 10
+        },
+        "issues": {
+          "food": [],
+          "service": []
+        }
+      },
+      "expected": {
+        "dish": 7.1,
+        "breakfast": 7.39,
+        "value": 7.8999999999999995,
+        "headline": 7.623999999999999,
+        "dish_completeness": 0.97375
+      }
+    },
+    {
+      "id": "SYN19-visit-venue-means",
+      "purpose": "Venue is the mean of visit scores, not of all people (person mean would be 8.4); null drink-only headlines excluded",
+      "call": "visit_venue",
+      "input": {
+        "visits": [
+          [
+            10,
+            8,
+            9,
+            9,
+            null
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      "expected": {
+        "visit_scores": [
+          9,
+          6
+        ],
+        "venue_score": 7.5
+      }
+    },
+    {
+      "id": "SYN20-verdict-boundaries",
+      "purpose": "Verdict bands use the unrounded score",
+      "call": "verdicts",
+      "input": {
+        "scores": [
+          9,
+          8.999999,
+          8,
+          7,
+          6,
+          5,
+          4.999999,
+          null
+        ]
+      },
+      "expected": {
+        "verdicts": [
+          "Worth travelling for",
+          "A local gem",
+          "A local gem",
+          "A solid BRC recommendation",
+          "Worth trying, with caveats",
+          "Once was enough",
+          "Not recommended on this visit",
+          null
+        ]
+      }
+    },
+    {
+      "id": "SYN21-format-half-up",
+      "purpose": "Display rounding is half-up; missing scores format as an empty string",
+      "call": "format",
+      "input": {
+        "values": [
+          [
+            8.25,
+            1
+          ],
+          [
+            8.24,
+            1
+          ],
+          [
+            8.125,
+            2
+          ],
+          [
+            null,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "formatted": [
+          "8.3",
+          "8.2",
+          "8.13",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "SYN22-has-serious",
+      "purpose": "Serious detection for flat and grouped code lists",
+      "call": "has_serious",
+      "input": {
+        "lists": [
+          [
+            "FO"
+          ],
+          [
+            "UC",
+            "GOS"
+          ],
+          {
+            "food": [],
+            "service": [
+              "DIS"
+            ]
+          },
+          {
+            "food": [
+              "PF"
+            ],
+            "service": [
+              "NA"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          true,
+          false,
+          true,
+          false
+        ]
+      }
+    }
+  ]
+}

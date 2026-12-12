@@ -20,6 +20,8 @@ if ( ! $brc_delete ) {
 global $wpdb;
 
 $brc_tables = array(
+	'brc_social_drafts',
+	'brc_corrections',
 	'brc_audit_log',
 	'brc_narratives',
 	'brc_tag_links',
@@ -45,6 +47,7 @@ foreach ( $brc_tables as $brc_table ) {
 delete_option( 'brc_settings' );
 delete_option( 'brc_db_version' );
 delete_option( 'brc_version' );
+delete_option( 'brc_notification_templates' );
 
 $brc_administrator = get_role( 'administrator' );
 if ( $brc_administrator ) {

@@ -1,6 +1,6 @@
 # Breakfast Review Club — Phase 1 stage plan
 
-**Status:** December 2026. The 0.1.0 checklist was approved by the site owner on 12 December 2026, 0.1.0 is built, and it is awaiting its first install test.
+**Status:** December 2026. 0.1.0 was approved and built on 12 December 2026; the site owner then approved carrying on through 0.2.0-0.10.0 and testing everything in one go. **0.10.0 is built (DB 1.1.0, 17 tables) as integrated modules; no live site or live test yet, and none is claimed.** Registration closed; no licence chosen.
 
 Private historic data must never enter this repository.
 
@@ -9,9 +9,9 @@ Private historic data must never enter this repository.
 - **Plugin name:** Breakfast Review Club
 - **Slug, folder and text domain:** `breakfast-review-club`. The ZIP top folder should be exactly this, so WordPress offers Replace on a manual install.
 - **Code prefix:** `BRC_` classes, `brc_` functions and options
-- **Tables:** `{$wpdb->prefix}brc_venues`, `brc_reviewer_profiles`, `brc_reviewer_private`, `brc_visits`, `brc_person_reviews`, `brc_dish_observations`, `brc_drink_observations`, `brc_practical_observations`, `brc_photos`, `brc_scores`, `brc_tags`, `brc_tag_links`, `brc_narratives`, `brc_method_versions`, `brc_audit_log`
+- **Tables:** `{$wpdb->prefix}brc_venues`, `brc_reviewer_profiles`, `brc_reviewer_private`, `brc_visits`, `brc_person_reviews`, `brc_dish_observations`, `brc_drink_observations`, `brc_practical_observations`, `brc_photos`, `brc_scores`, `brc_tags`, `brc_tag_links`, `brc_narratives`, `brc_method_versions`, `brc_audit_log`, plus (DB 1.1.0) `brc_corrections` and `brc_social_drafts` - 17 tables in all, with `brc_visits.shared_inputs` for legacy joint visits and venue publication-gate flags (`pin_confirmed`, `editorial_checked`, `photos_checked`)
 - **Roles and capabilities:** a reviewer role plus capabilities for submitting, moderating and managing, rather than role-name checks. Phase 1 is a closed founding team; public registration is closed.
-- **Shortcodes proposed:** `[brc_venues]`, `[brc_map]`, `[brc_rankings]`, `[brc_venue]`, `[brc_review]`, `[brc_reviewer]`, `[brc_review_form]`, `[brc_my_reviews]`, `[brc_method]`, `[brc_stat type="..."]`
+- **Shortcodes built:** `[brc_venues]`, `[brc_map]`, `[brc_rankings]`, `[brc_latest]`, `[brc_venue]`, `[brc_review]`, `[brc_reviewer]`, `[brc_review_form]`, `[brc_my_reviews]`, `[brc_method]`, `[brc_stat type="..."]`, `[brc_correction_form]` (see README)
 - **Admin:** plain WordPress style. Public styling may use the club palette and sunrise and egg logo, in a theme-friendly way.
 
 ## Locked defaults
@@ -22,12 +22,12 @@ Grouped settings default to these decisions. Structural integrity stays baked in
 
 ### Date of birth and sex
 
-Phase 1 registration is closed. The plan is for 0.1.0 to create the separate private table and privacy hooks, and 0.6.0 to build the closed registration and profile fields behind a Members setting. Fields are private by default, with a stated purpose, never on public profiles or in publication exports. Age is derived into bands and aggregate reporting stays disabled until sample thresholds are met. Exact wording and options need approval before 0.6.0 code.
+Phase 1 registration is closed. The plan is for 0.1.0 to create the separate private table and privacy hooks, and 0.6.0 to build the closed registration and profile fields behind a Members setting. Fields are private by default, with a stated purpose, never on public profiles or in publication exports. Age is derived into bands and aggregate reporting stays disabled until sample thresholds are met. The fields are built closed in 0.6.0 with editable wording, purpose text and options in settings; exact wording must be confirmed before registration ever opens.
 
 ## Working rules for every stage
 
 1. One minor version per stage, point releases for fixes, strict landing order, fixes carried forward.
-2. A numbered checklist is agreed before code for that stage. This plan is a draft, not a blank cheque.
+2. A numbered checklist is agreed before code for that stage. This plan is a draft, not a blank cheque. (December 2026 exception, owner's call: 0.2.0-0.10.0 were built in one integrated pass and will be tested in one go.)
 3. Bump plugin and database versions everywhere before a test ZIP. Never ship two builds under one label. Version assets by file modification time, and hard refresh after install.
 4. Verify PHP lint or checks before handover, and say plainly if a local check is unavailable. Run scoring fixtures on every scoring-touching release.
 5. Plain WordPress admin. Behaviour that may change goes behind grouped settings defaulting to the agreed answer, and release notes say which decisions became settings.
@@ -39,7 +39,7 @@ Phase 1 registration is closed. The plan is for 0.1.0 to create the separate pri
 
 ### 0.1.0 — Skeleton, database, settings
 
-**Checklist approved 12 December 2026 and built; install test outstanding:**
+**Checklist approved 12 December 2026 and built; install test folded into the combined 0.10.0 test:**
 
 1. Plugin header, activation and deactivation, database versioning and migrations, capabilities.
 2. Tables listed above, a method-version seed for the documented method, and an audit log.
@@ -52,6 +52,8 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 
 ### 0.2.0 — Scoring engine
 
+**Built; combined install test outstanding (no live test claimed).**
+
 1. Pure, testable calculator for dishes, drink, service, comfort, value, penalties, re-normalisation, verdicts, and visit and venue means.
 2. A legacy joint-visit adapter, separate from person-review scoring.
 3. Stored unrounded breakdowns and method version; display rounding half-up.
@@ -61,6 +63,8 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 
 ### 0.3.0 — Venues
 
+**Built; combined install test outstanding (no live test claimed).**
+
 1. Admin venue create, edit and status handling, including draft, active, closed and duplicate.
 2. Coordinates with manual pin correction. No geocoding guess from an incomplete postcode.
 3. Duplicate warning by postcode and similar name.
@@ -68,6 +72,8 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 5. Tests: create, edit and close a venue; correct a pin; trigger a duplicate warning.
 
 ### 0.4.0 — Visits and one-review-per-person entry
+
+**Built; combined install test outstanding (no live test claimed).**
 
 1. Phone-friendly logged-in form for venue, date, party, Full English, avocado on toast, generic other breakfast and drink-only.
 2. Component states, drink, service, comfort, value, issue codes, return and recommend signals, comments and tags.
@@ -77,12 +83,16 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 
 ### 0.5.0 — Practical facts, photos and menus
 
+**Built; combined install test outstanding (no live test claimed).**
+
 1. Dated access, parking, sensory and practical observations, with unknown defaults and still-correct, changed or did-not-check prefill.
 2. Food, venue, entrance and menu uploads, EXIF and GPS stripping, menu date, captions, consent confirmation and moderation state.
 3. Photo and menu limits in settings, plus a correction or takedown flag.
 4. Tests: unknown, no and yes remain distinct; EXIF is removed; menu date is shown.
 
 ### 0.6.0 — Reviewers, moderation, narrative
+
+**Built; combined install test outstanding (no live test claimed).**
 
 1. Pseudonymous profiles, team labels, approval states and conflict declarations.
 2. Closed registration fields, including private date of birth and sex as described above. No public sign-up.
@@ -93,6 +103,8 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 
 ### 0.7.0 — Public pages and rankings by intent
 
+**Built; combined install test outstanding (no live test claimed).**
+
 1. Venue, review and reviewer pages showing the full working, dates, counts and facts beside scores.
 2. Rankings for overall, Full English, avocado, coffee, service, comfort or quiet, and value, with evidence counts always visible.
 3. A method page drawn from the method version, plus home or latest blocks or shortcodes for the theme.
@@ -101,12 +113,16 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 
 ### 0.8.0 — Map, search and filters
 
+**Built; combined install test outstanding (no live test claimed).**
+
 1. OpenStreetMap-based map after a tile-policy and attribution check, using manual coordinates only.
 2. Filters for town, dish, dish availability, observed step-free access, accessible toilet, parking, noise, view, dogs and price where evidence exists.
 3. Honest unknown handling in filters. Load the map only where needed.
 4. Tests: no pin for an unconfirmed venue, honest filter counts, and a usable phone map.
 
 ### 0.9.0 — Historic import and export
+
+**Built; combined install test outstanding (no live test claimed).**
 
 1. A private importer with upload, dry run, warnings and idempotent references, draft and private by default.
 2. Legacy visits, dishes, shared observations and tags, with photo attachment as a separate step.
@@ -115,6 +131,8 @@ Item 6 live tests run when the test site exists; no live test is claimed before 
 5. Tests: dry-run twice, import twice without duplicates, scores match fixtures, and nothing becomes public until released.
 
 ### 0.10.0 — Testable Phase 1 hardening
+
+**Built; combined install test outstanding (no live test claimed).**
 
 1. Venue merge and redirects, stale-evidence flags, and a corrections or right-of-reply contact route.
 2. SEO and social basics where the theme or SEO plugin allows, with structured data only where honest and compliant.
@@ -132,9 +150,10 @@ Left out: comments, bookings, maintained opening hours, a native app, paid listi
 
 ## Decisions still needed
 
-1. Site, domain and test install, including WordPress and PHP versions.
+1. Test install and the combined 0.10.0 test, including WordPress and PHP versions.
 2. Theme, and who builds the header, footer and homepage.
 3. Final logo files, favicon and fonts.
-4. Registration wording, field options and purpose text.
+4. Confirmation of registration wording, field options and purpose text before registration ever opens (editable in settings meanwhile).
 5. Whether public reading starts immediately or only after historic records are cleaned and passed.
+6. Map tile provider for launch traffic (tile URL and attribution are settings).
 7. Licence choice.

@@ -39,6 +39,8 @@ class BRC_DB {
 			'brc_narratives',
 			'brc_method_versions',
 			'brc_audit_log',
+			'brc_corrections',
+			'brc_social_drafts',
 		);
 	}
 
@@ -85,6 +87,8 @@ class BRC_DB {
 			duplicate_of_id BIGINT UNSIGNED NULL,
 			closed_on DATE NULL,
 			admin_notes LONGTEXT NULL,
+			editorial_checked TINYINT(1) NOT NULL DEFAULT 0,
+			photos_checked TINYINT(1) NOT NULL DEFAULT 0,
 			created_by BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
 			updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
@@ -145,6 +149,7 @@ class BRC_DB {
 			party_size SMALLINT UNSIGNED NULL,
 			legacy_reference VARCHAR(40) NULL,
 			method_version_id BIGINT UNSIGNED NULL,
+			shared_inputs LONGTEXT NULL,
 			headline_score DECIMAL(10,6) NULL,
 			created_by BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			published_at DATETIME NULL,
@@ -368,6 +373,45 @@ class BRC_DB {
 			KEY entity (entity_type,entity_id),
 			KEY action (action),
 			KEY created_at (created_at)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$p}brc_corrections (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			venue_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			entity_type VARCHAR(30) NOT NULL DEFAULT '',
+			entity_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			correction_type VARCHAR(40) NOT NULL DEFAULT '',
+			contact_name VARCHAR(100) NOT NULL DEFAULT '',
+			contact_email VARCHAR(190) NOT NULL DEFAULT '',
+			message LONGTEXT NULL,
+			status VARCHAR(20) NOT NULL DEFAULT 'pending',
+			admin_notes LONGTEXT NULL,
+			handled_by BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			handled_at DATETIME NULL,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			PRIMARY KEY  (id),
+			KEY venue_status (venue_id,status),
+			KEY status (status)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$p}brc_social_drafts (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			entity_type VARCHAR(30) NOT NULL DEFAULT '',
+			entity_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			venue_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			channel VARCHAR(40) NOT NULL DEFAULT '',
+			draft_text LONGTEXT NULL,
+			flags LONGTEXT NULL,
+			status VARCHAR(20) NOT NULL DEFAULT 'pending_approval',
+			created_by BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			approved_by BIGINT UNSIGNED NOT NULL DEFAULT 0,
+			approved_at DATETIME NULL,
+			created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
+			PRIMARY KEY  (id),
+			KEY entity (entity_type,entity_id),
+			KEY status (status)
 		) $charset;";
 
 		foreach ( $sql as $statement ) {

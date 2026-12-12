@@ -63,6 +63,9 @@ class BRC_Settings {
 				'collect_demographics'        => 1,
 				'demographic_min_segment'     => 20,
 				'demographic_min_venue_reviews' => 10,
+				'demographic_purpose' => 'Held privately to understand, in aggregate only, which venues work for different age groups. Never shown publicly or used in scoring.',
+				'sex_options' => 'Female,Male,Intersex,Prefer not to say',
+				'registration_wording' => 'Registration is closed while the founding team tests the club.',
 			),
 			'display'       => array(
 				'map_provider'     => 'openstreetmap',
@@ -70,6 +73,9 @@ class BRC_Settings {
 				'scope_label'      => 'Worthing and West Sussex',
 				'map_centre_lat'   => '',
 				'map_centre_lng'   => '',
+				'map_tile_url' => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+				'map_attribution' => '© OpenStreetMap contributors',
+				'social_drafts_enabled' => 1,
 			),
 			'notifications' => array(
 				// Editable templates arrive with moderation in 0.6.0.
@@ -122,6 +128,7 @@ class BRC_Settings {
 			'reviews'       => array( 'template_full_english', 'template_avocado_toast', 'template_other', 'template_drink_only' ),
 			'members'       => array( 'registration_open', 'approval_required', 'collect_demographics' ),
 			'notifications' => array( 'notifications_enabled' ),
+			'display'       => array( 'social_drafts_enabled' ),
 			'data'          => array( 'delete_data_on_uninstall' ),
 		);
 		$ranges = array(
@@ -154,6 +161,13 @@ class BRC_Settings {
 					$limit = ( 'map_centre_lat' === $key ) ? 90 : 180;
 					$clean[ $group ][ $key ] = ( '' !== $value && is_numeric( $value ) && abs( (float) $value ) <= $limit )
 						? (string) (float) $value : '';
+				} elseif ( in_array( $key, array( 'demographic_purpose', 'registration_wording', 'sex_options', 'map_attribution' ), true ) ) {
+					$value = isset( $submitted[ $key ] ) ? sanitize_textarea_field( $submitted[ $key ] ) : $default;
+					$clean[ $group ][ $key ] = ( '' === $value ) ? $default : $value;
+				} elseif ( 'map_tile_url' === $key ) {
+					$value = isset( $submitted[ $key ] ) ? trim( (string) $submitted[ $key ] ) : $default;
+					$clean[ $group ][ $key ] = ( 0 === strpos( $value, 'https://' ) && false !== strpos( $value, '{z}' ) && false !== strpos( $value, '{x}' ) && false !== strpos( $value, '{y}' ) ) ? esc_url_raw( str_replace( array( '{z}', '{x}', '{y}' ), array( 'BRCZ', 'BRCX', 'BRCY' ), $value ) ) : $default;
+					$clean[ $group ][ $key ] = str_replace( array( 'BRCZ', 'BRCX', 'BRCY' ), array( '{z}', '{x}', '{y}' ), $clean[ $group ][ $key ] );
 				} elseif ( 'scope_label' === $key ) {
 					$value = isset( $submitted[ $key ] ) ? sanitize_text_field( $submitted[ $key ] ) : $default;
 					$clean[ $group ][ $key ] = ( '' === $value ) ? $default : $value;

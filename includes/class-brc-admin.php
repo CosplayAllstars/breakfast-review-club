@@ -81,7 +81,7 @@ class BRC_Admin {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Breakfast Review Club', 'breakfast-review-club' ); ?></h1>
-			<p><?php esc_html_e( '0.1.0 is the skeleton stage: database, capabilities, grouped settings and privacy hooks. There are no review forms, scoring screens, public pages or shortcodes yet.', 'breakfast-review-club' ); ?></p>
+			<p><?php esc_html_e( 'Phase 1: scoring, venues, review forms, practical facts, moderation, public shortcodes, map, private import and hardening. Registration remains closed.', 'breakfast-review-club' ); ?></p>
 			<table class="widefat striped" style="max-width:760px">
 				<tbody>
 					<tr><th scope="row"><?php esc_html_e( 'Plugin version', 'breakfast-review-club' ); ?></th><td><?php echo esc_html( BRC_VERSION ); ?></td></tr>
@@ -112,7 +112,7 @@ class BRC_Admin {
 			</table>
 			<h2><?php esc_html_e( 'Help', 'breakfast-review-club' ); ?></h2>
 			<p><?php esc_html_e( 'Scores answer "how good was it?"; dated facts answer "will it work for me?". Accessibility and practical facts carry zero headline points, unknown is never zero or no, and a legacy joint visit counts once. Those rules are built in and are not settings.', 'breakfast-review-club' ); ?></p>
-			<p><?php esc_html_e( 'Scoring weights live in the versioned method record, not in Settings, so a future change creates a new method version rather than silently rewriting history. The scoring engine arrives in 0.2.0.', 'breakfast-review-club' ); ?></p>
+			<p><?php esc_html_e( 'Scoring weights live in the versioned method record, not in Settings, so a future change creates a new method version rather than silently rewriting history.', 'breakfast-review-club' ); ?></p>
 		</div>
 		<?php
 	}
@@ -154,6 +154,9 @@ class BRC_Admin {
 					'collect_demographics'          => array( __( 'Collect date of birth and sex at registration', 'breakfast-review-club' ), 'checkbox', __( 'Private table only, never public. Fields and wording arrive in 0.6.0.', 'breakfast-review-club' ) ),
 					'demographic_min_segment'       => array( __( 'Aggregate reporting: minimum reviewers in a segment', 'breakfast-review-club' ), 'number', '' ),
 					'demographic_min_venue_reviews' => array( __( 'Aggregate reporting: minimum reviews for a venue breakdown', 'breakfast-review-club' ), 'number', '' ),
+					'demographic_purpose' => array( __( 'Demographic purpose wording', 'breakfast-review-club' ), 'text', __( 'Confirm exact wording before registration ever opens.', 'breakfast-review-club' ) ),
+					'sex_options' => array( __( 'Sex options (comma separated)', 'breakfast-review-club' ), 'text', '' ),
+					'registration_wording' => array( __( 'Closed registration wording', 'breakfast-review-club' ), 'text', '' ),
 				),
 			),
 			'display'       => array(
@@ -164,6 +167,9 @@ class BRC_Admin {
 					'scope_label'     => array( __( 'Scope label', 'breakfast-review-club' ), 'text', '' ),
 					'map_centre_lat'  => array( __( 'Map centre latitude', 'breakfast-review-club' ), 'text', __( 'Optional. Leave blank to fit the pins.', 'breakfast-review-club' ) ),
 					'map_centre_lng'  => array( __( 'Map centre longitude', 'breakfast-review-club' ), 'text', '' ),
+					'map_tile_url' => array( __( 'Map tile URL', 'breakfast-review-club' ), 'text', __( 'HTTPS template with {z}, {x} and {y}. Respect the provider tile policy.', 'breakfast-review-club' ) ),
+					'map_attribution' => array( __( 'Map attribution', 'breakfast-review-club' ), 'text', '' ),
+					'social_drafts_enabled' => array( __( 'Prepare social drafts for separate approval', 'breakfast-review-club' ), 'checkbox', __( 'Drafts only. This plugin never posts to social media.', 'breakfast-review-club' ) ),
 				),
 			),
 			'notifications' => array(

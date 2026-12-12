@@ -2,32 +2,36 @@
 /**
  * Plugin Name:       Breakfast Review Club
  * Description:       Structured breakfast and venue reviews: scores answer "how good was it?", dated facts answer "will it work for me?".
- * Version:           0.1.0
+ * Version:           0.10.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            K2Joom
  * Text Domain:       breakfast-review-club
  * Domain Path:       /languages
  *
- * 0.1.0 is the skeleton stage only: database, capabilities, grouped
- * settings, a plain WordPress admin status screen and privacy hooks.
- * There are no review forms, public pages or shortcodes yet, and public
- * registration is closed.
+ * Phase 1 through 0.10.0: scoring, venues, one-review-per-person
+ * forms, practical facts, moderation, public shortcodes, map,
+ * private historic import and hardening. Registration is closed.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BRC_VERSION', '0.1.0' );
-define( 'BRC_DB_VERSION', '1.0.0' );
+define( 'BRC_VERSION', '0.10.0' );
+define( 'BRC_DB_VERSION', '1.1.0' );
 define( 'BRC_PLUGIN_FILE', __FILE__ );
 define( 'BRC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once BRC_PLUGIN_DIR . 'includes/class-brc-settings.php';
 require_once BRC_PLUGIN_DIR . 'includes/class-brc-db.php';
 require_once BRC_PLUGIN_DIR . 'includes/class-brc-privacy.php';
+require_once BRC_PLUGIN_DIR . 'includes/class-brc-scoring.php';
+require_once BRC_PLUGIN_DIR . 'includes/class-brc-data.php';
 require_once BRC_PLUGIN_DIR . 'includes/class-brc-admin.php';
+require_once BRC_PLUGIN_DIR . 'includes/class-brc-admin-tools.php';
+require_once BRC_PLUGIN_DIR . 'includes/class-brc-import-export.php';
+require_once BRC_PLUGIN_DIR . 'includes/class-brc-frontend.php';
 
 /**
  * Activation: tables, method seed, capabilities and default settings.
@@ -85,6 +89,9 @@ function brc_enforce_closed_registration( $value ) {
 add_filter( 'pre_option_users_can_register', 'brc_enforce_closed_registration' );
 
 BRC_Privacy::init();
+BRC_Frontend::init();
 if ( is_admin() ) {
 	BRC_Admin::init();
+	BRC_Admin_Tools::init();
+	BRC_Import_Export::init();
 }

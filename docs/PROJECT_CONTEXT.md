@@ -1,6 +1,6 @@
 # Breakfast Review Club — project context
 
-**Status:** December 2026. 0.1.0 skeleton built and awaiting its first install test. Registration closed.
+**Status:** December 2026. 0.10.0 built (DB 1.1.0): stages 0.2.0-0.10.0 built as integrated modules after the site owner approved carrying on and testing everything in one go; the combined install test is outstanding and no live test is claimed. Registration closed. No licence chosen.
 
 This document records the concept, method and decisions. It deliberately contains no private review data and no unpublished results for named venues.
 
@@ -207,4 +207,4 @@ Decided in December 2026:
 - Exact registration wording, field options and purpose text.
 - Map tile provider, policy, attribution and consent requirements at build time.
 - Address, pin and editorial checks before any historic venue is published.
-- Approval of each stage checklist before code for that stage.
+- The combined 0.10.0 install test; theme, logo and fonts; confirmation of date-of-birth/sex wording before registration ever opens.
