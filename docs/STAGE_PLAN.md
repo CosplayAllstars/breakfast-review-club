@@ -1,6 +1,6 @@
 # Breakfast Review Club — Phase 1 stage plan
 
-**Status:** Draft plan, December 2026. No plugin code yet. The 0.1.0 checklist below is awaiting the site owner's approval.
+**Status:** December 2026. The 0.1.0 checklist was approved by the site owner on 12 December 2026, 0.1.0 is built, and it is awaiting its first install test.
 
 Private historic data must never enter this repository.
 
@@ -39,16 +39,16 @@ Phase 1 registration is closed. The plan is for 0.1.0 to create the separate pri
 
 ### 0.1.0 — Skeleton, database, settings
 
-**Checklist awaiting approval:**
+**Checklist approved 12 December 2026 and built; install test outstanding:**
 
 1. Plugin header, activation and deactivation, database versioning and migrations, capabilities.
 2. Tables listed above, a method-version seed for the documented method, and an audit log.
 3. Plain WordPress admin menu, grouped settings with the locked defaults, and a help or status screen.
 4. Private reviewer table and privacy hooks. Registration closed and enforced.
-5. Uninstall behaviour to be decided, with a recommendation to keep data unless an explicit delete setting is chosen.
+5. Uninstall keeps data unless an explicit delete setting is chosen.
 6. Tests: fresh install, deactivate and reactivate, settings persist, and no public registration route.
 
-No 0.1.0 code starts until this checklist is approved or amended.
+Item 6 live tests run when the test site exists; no live test is claimed before then.
 
 ### 0.2.0 — Scoring engine
 
@@ -137,5 +137,4 @@ Left out: comments, bookings, maintained opening hours, a native app, paid listi
 3. Final logo files, favicon and fonts.
 4. Registration wording, field options and purpose text.
 5. Whether public reading starts immediately or only after historic records are cleaned and passed.
-6. Approval or amendment of the 0.1.0 checklist.
 7. Licence choice.

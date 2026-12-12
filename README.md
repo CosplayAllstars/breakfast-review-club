@@ -2,7 +2,7 @@
 
 **Breakfast deserves standards.**
 
-Breakfast Review Club is a WordPress plugin in planning for structured breakfast and venue reviews. It is not simply a Full English league table. It is a breakfast and venue decision tool: help someone choose the right breakfast, in a venue that will actually work for them, without a wasted trip.
+Breakfast Review Club is a WordPress plugin for structured breakfast and venue reviews. It is not simply a Full English league table. It is a breakfast and venue decision tool: help someone choose the right breakfast, in a venue that will actually work for them, without a wasted trip.
 
 The food matters most, but a perfect sausage is no use to someone who cannot get through the door, cannot park near enough, or finds a very noisy room distressing. Equally, somebody looking for good coffee with a view should not have to wade through hash-brown analysis to find it.
 
@@ -10,7 +10,7 @@ The food matters most, but a perfect sausage is no use to someone who cannot get
 
 ## Status
 
-- **Planning. No plugin code yet.**
+- **0.1.0 built: skeleton, database, settings. Awaiting its first install test.** No review forms, scoring screens or public pages yet.
 - Method and stage plan are documented in this repository. Code for each stage starts only after that stage's numbered checklist is agreed.
 - Registration is closed. Phase 1 is for a small founding team, with public reading only when the site owner decides to publish.
 - No licence has been chosen yet, so no licence is claimed here.
@@ -52,6 +52,7 @@ Scope is Worthing and West Sussex first.
 
 - [Project context and method](docs/PROJECT_CONTEXT.md)
 - [Phase 1 stage plan](docs/STAGE_PLAN.md)
+- [Changelog](CHANGELOG.md)
 
 ## Data safety
 

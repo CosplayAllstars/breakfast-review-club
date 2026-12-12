@@ -1,6 +1,6 @@
 # Breakfast Review Club — project context
 
-**Status:** Planning, December 2026. No plugin code yet. Registration closed.
+**Status:** December 2026. 0.1.0 skeleton built and awaiting its first install test. Registration closed.
 
 This document records the concept, method and decisions. It deliberately contains no private review data and no unpublished results for named venues.
 
